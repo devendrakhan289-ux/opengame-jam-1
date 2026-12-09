@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FOLDLIGHT — Chromatic Symmetry Puzzle</title>
+  <meta name="description" content="Fold a luminous crystal grid along symmetry creases to fuse primary light orbs, fire resonance lasers, and shatter harmonic seals." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true">
+    <div class="aurora-blob blob-cyan"></div>
+    <div class="aurora-blob blob-magenta"></div>
+    <div class="aurora-blob blob-amber"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="prism-diamond"></span>
+        </div>
+        <div class="brand-text">
+          <h1>FOLDLIGHT</h1>
+          <span class="brand-tag">Symmetry &amp; Color Fusion Puzzle</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card" id="stat-act-card">
+          <span class="stat-label">STAGE</span>
+          <span class="stat-value" id="hud-stage">ACT 1 / 5</span>
+        </div>
+        <div class="stat-card" id="stat-seals-card">
+          <span class="stat-label">SEALS LEFT</span>
+          <span class="stat-value accent-cyan" id="hud-seals">2</span>
+        </div>
+        <div class="stat-card stat-folds" id="stat-folds-card">
+          <span class="stat-label">FOLDS LEFT</span>
+          <span class="stat-value accent-amber" id="hud-folds">16</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+        <div class="stat-card stat-best">
+          <span class="stat-label">BEST</span>
+          <span class="stat-value accent-muted" id="hud-best">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-sound" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+          <span class="btn-text" id="sound-label">SFX ON</span>
+        </button>
+        <button id="btn-help" class="icon-btn" title="How to Play (?)" aria-label="How to Play">
+          <span>?</span>
+          <span class="btn-text">RULES</span>
+        </button>
+        <button id="btn-restart" class="icon-btn btn-restart" title="Restart Run (R)" aria-label="Restart Game">
+          <span>↻</span>
+          <span class="btn-text">NEW RUN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Arena -->
+    <main class="arena">
+      <section class="board-column">
+        <div class="preview-bar" id="preview-bar">
+          <span class="preview-dot" id="preview-dot"></span>
+          <span id="preview-text">Hover a glowing crease tab (or drag any tile inward) to preview the mirror fold.</span>
+        </div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" width="580" height="580" aria-label="Foldlight 6x6 Puzzle Grid"></canvas>
+
+          <!-- Floating Stage Banner -->
+          <div class="stage-toast hidden" id="stage-toast">
+            <div class="toast-kicker" id="toast-kicker">STAGE CLEAR</div>
+            <div class="toast-title" id="toast-title">ACT 2 — CHROMATIC SYMMETRY</div>
+            <div class="toast-sub" id="toast-sub">+4 Bonus Folds Restored</div>
+          </div>
+        </div>
+
+        <div class="tactical-bar">
+          <button id="btn-undo" class="tactical-btn" title="Undo Last Fold (Z)">
+            <span class="tac-icon">↩</span>
+            <span class="tac-name">Undo</span>
+            <span class="tac-badge" id="undo-count">1</span>
+          </button>
+          <button id="btn-shift" class="tactical-btn" title="Cycle Primary Orb Colors (X)">
+            <span class="tac-icon">✦</span>
+            <span class="tac-name">Prism Shift</span>
+            <span class="tac-badge" id="shift-count">1</span>
+          </button>
+          <button id="btn-hint" class="tactical-btn" title="Highlight Recommended Fold (H)">
+            <span class="tac-icon">💡</span>
+            <span class="tac-name">Show Hint</span>
+            <span class="tac-key">H</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Side Guide & Objectives -->
+      <aside class="side-panel">
+        <div class="panel-card">
+          <div class="card-header">
+            <h2>ACTIVE CRYSTAL SEALS</h2>
+            <span class="combo-pill" id="combo-pill">COMBO ×1</span>
+          </div>
+          <p class="card-desc">Match each floor seal's color with a fused orb, matching laser beam, or Prism Nova:</p>
+          <div class="seal-checklist" id="seal-checklist"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>COLOR FUSION RECIPES</h2>
+          <div class="recipe-list">
+            <div class="recipe-row">
+              <div class="recipe-inputs">
+                <span class="orb-chip c-cyan" title="Cyan">C</span>
+                <span class="plus">+</span>
+                <span class="orb-chip c-magenta" title="Magenta">M</span>
+              </div>
+              <span class="arrow">→</span>
+              <div class="recipe-output">
+                <span class="orb-chip c-violet">★</span>
+                <span class="recipe-name">Violet</span>
+              </div>
+            </div>
+
+            <div class="recipe-row">
+              <div class="recipe-inputs">
+                <span class="orb-chip c-cyan" title="Cyan">C</span>
+                <span class="plus">+</span>
+                <span class="orb-chip c-amber" title="Amber">A</span>
+              </div>
+              <span class="arrow">→</span>
+              <div class="recipe-output">
+                <span class="orb-chip c-emerald">⬡</span>
+                <span class="recipe-name">Emerald</span>
+              </div>
+            </div>
+
+            <div class="recipe-row">
+              <div class="recipe-inputs">
+                <span class="orb-chip c-magenta" title="Magenta">M</span>
+                <span class="plus">+</span>
+                <span class="orb-chip c-amber" title="Amber">A</span>
+              </div>
+              <span class="arrow">→</span>
+              <div class="recipe-output">
+                <span class="orb-chip c-coral">✦</span>
+                <span class="recipe-name">Coral</span>
+              </div>
+            </div>
+
+            <div class="recipe-row highlight-nova">
+              <div class="recipe-inputs">
+                <span class="orb-chip c-cyan">C</span>
+                <span class="orb-chip c-magenta">M</span>
+                <span class="orb-chip c-amber">A</span>
+              </div>
+              <span class="arrow">→</span>
+              <div class="recipe-output">
+                <span class="orb-chip c-nova">☀</span>
+                <span class="recipe-name">Prism Nova <small>+2 Folds!</small></span>
+              </div>
+            </div>
+
+            <div class="recipe-row">
+              <div class="recipe-inputs">
+                <span class="orb-chip c-same">=</span>
+                <span class="plus">+</span>
+                <span class="orb-chip c-same">=</span>
+              </div>
+              <span class="arrow">→</span>
+              <div class="recipe-output">
+                <span class="orb-chip c-laser">┼</span>
+                <span class="recipe-name">Cross Laser <small>Row &amp; Col</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card controls-card">
+          <h2>HOW TO PLAY</h2>
+          <ul class="how-list">
+            <li><strong>Hover &amp; Click</strong> any edge tab or grid crease (or <strong>drag</strong> a tile inward) to fold that flap across the mirror line.</li>
+            <li>Overlapping orbs <strong>fuse colors</strong> or fire <strong>4-way lasers</strong> to shatter matching floor <strong>Crystal Seals</strong>.</li>
+            <li>Clear all <strong>5 Acts</strong> before <strong>Folds Left</strong> hits 0. Multi-seal folds award <strong>+1 Bonus Fold</strong>!</li>
+          </ul>
+          <div class="shortcut-strip">
+            <span><kbd>Tab</kbd> Cycle</span>
+            <span><kbd>Space</kbd> Fold</span>
+            <span><kbd>Z</kbd> Undo</span>
+            <span><kbd>X</kbd> Shift</span>
+            <span><kbd>M</kbd> Mute</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Intro / How to Play Modal -->
+  <div class="modal-backdrop hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-badge">PUZZLE &amp; CASUAL · OPENGAME JAM #1</div>
+      <h2 id="help-title">HOW TO PLAY FOLDLIGHT</h2>
+      <p class="modal-lead">
+        Instead of moving pieces one by one, <strong>fold the crystal grid like glowing origami</strong> to reflect light orbs onto their mirror positions.
+      </p>
+      <div class="modal-grid">
+        <div class="modal-step">
+          <div class="step-num">1</div>
+          <h3>Preview &amp; Fold</h3>
+          <p>Hover any glowing crease tab around the board—or drag any tile toward the center—to inspect the holographic mirror preview, then click to fold.</p>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">2</div>
+          <h3>Fuse &amp; Resonate</h3>
+          <p>Different primaries fuse into <strong>Violet, Emerald, or Coral</strong>. Combining all 3 triggers a <strong>Prism Nova (+2 Folds)</strong>. Matching colors fire a <strong>Cross Laser</strong>.</p>
+        </div>
+        <div class="modal-step">
+          <div class="step-num">3</div>
+          <h3>Shatter All 5 Acts</h3>
+          <p>Break every etched <strong>Crystal Seal</strong> on the floor to advance. Shattering 2+ seals in one fold earns a <strong>Combo Bonus (+1 Fold)</strong>!</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-close-help" class="primary-btn">START FOLDING ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- End of Run (Victory / Game Over) Modal -->
+  <div class="modal-backdrop hidden" id="end-modal" role="dialog" aria-modal="true" aria-labelledby="end-title">
+    <div class="modal-card end-card">
+      <div class="modal-badge" id="end-kicker">RUN COMPLETE</div>
+      <h2 id="end-title">GRAND CONVERGENCE!</h2>
+      <p class="modal-lead" id="end-subtitle">You shattered every harmonic seal across all 5 Acts.</p>
+
+      <div class="rank-showcase">
+        <div class="rank-letter" id="end-rank">S</div>
+        <div class="rank-details">
+          <div class="final-score-line">FINAL SCORE: <strong id="end-score">4,850</strong></div>
+          <div class="final-sub-line" id="end-new-best">★ NEW PERSONAL BEST!</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="end-stat">
+          <span class="end-stat-label">STAGE REACHED</span>
+          <span class="end-stat-val" id="end-stage">ACT 5 / 5</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-label">SEALS SHATTERED</span>
+          <span class="end-stat-val" id="end-seals">20</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-label">MAX COMBO</span>
+          <span class="end-stat-val" id="end-combo">×3</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-stat-label">FOLDS REMAINING</span>
+          <span class="end-stat-val" id="end-folds">7</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-endless" class="secondary-btn hidden">CONTINUE ENDLESS (ACT 6+)</button>
+        <button id="btn-play-again" class="primary-btn">PLAY AGAIN ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
