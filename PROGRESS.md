@@ -34,13 +34,11 @@
 
 ---
 
-## 4. 公开仓库与 GitHub Pages 部署状态（2026-12-09）
+## 4. 公开仓库与 GitHub Pages 部署完成（2026-12-09 已上线）
 
-- 已完成英文版 `README.md`（含玩法机制、混色公式、键鼠/触屏操作表、本地运行说明及 3 张实机截图嵌入）。
-- 已完成本地 Git 仓库初始化（`main` 分支），配置好 `.nojekyll`、GitHub Actions Pages 自动部署工作流 `.github/workflows/pages.yml` 与一键发布脚本 `deploy-pages.sh`，预设远程地址：
-  - 目标公开仓库：`https://github.com/devendrakhan289-ux/opengame-jam-1`
-  - 目标 GitHub Pages 在线试玩链接：`https://devendrakhan289-ux.github.io/opengame-jam-1/`
-- **当前推送待授权说明（严守红线不越权提取凭据）**：本机 `~/.local/bin/gh auth status` 当前显示未登录 GitHub（`You are not logged into any GitHub hosts`）。请主控/Liu 完成 `~/.local/bin/gh auth login` 认证（或通知启动 GitHub 设备码登录确认）后，执行 `./deploy-pages.sh` 即可在 10 秒内完成公开仓库推送与 GitHub Pages 启用。
+- **公开 GitHub 仓库**：https://github.com/devendrakhan289-ux/opengame-jam-1
+- **GitHub Pages 在线试玩链接**：https://devendrakhan289-ux.github.io/opengame-jam-1/ （API 状态已确认 `"status": "built"`, `"public": true`, `"https_enforced": true`）
+- **当前状态**：Step 1–4 全部完成，按 `TASK.md` 要求停下汇报，等待主控通知 OpenGame 账号就绪后再做平台上传。
 
 ---
 
@@ -49,4 +47,4 @@
 - [x] **Step 1 — 定玩法**：已完成原创折纸对称混色解谜玩法《Foldlight（折光叠影）》设计并写入 `PROGRESS.md`（2026-12-09）
 - [x] **Step 2 — 搭可玩原型并打磨画面音效**：已完成 5 幕完整流程 + 无尽模式 + 3D 翻折动效 + WebAudio 合成音效（2026-12-09）
 - [x] **Step 3 — 本地实机自测 3 局 + 3 张实机截图**：已完成 3 局完整胜负/重开闭环实测（0 报错、0 死局）并保存 3 张实机截图至 `screenshots/`（2026-12-09）
-- [ ] **Step 4 — 公开仓库 + GitHub Pages 部署并记录链接**：本地 Git 仓库、README、Pages 工作流与 `deploy-pages.sh` 已全部就绪；等待 `gh auth login` 授权后一键推送上线
+- [x] **Step 4 — 公开仓库 + GitHub Pages 部署并记录链接**：已上线 https://github.com/devendrakhan289-ux/opengame-jam-1 与 https://devendrakhan289-ux.github.io/opengame-jam-1/（2026-12-09）

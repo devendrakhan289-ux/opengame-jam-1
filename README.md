@@ -1,6 +1,8 @@
 # FOLDLIGHT (折光叠影)
 
 > **Genre:** Puzzle & Casual · **Created for:** OpenGame Game Jam #1  
+> **Play Live in Browser:** https://devendrakhan289-ux.github.io/opengame-jam-1/  
+> **Repository:** https://github.com/devendrakhan289-ux/opengame-jam-1  
 > **Tech Stack:** Zero-dependency Vanilla HTML5 Canvas + CSS3 + Procedural Web Audio API Synthesizer
 
 **Foldlight** is an original spatial-symmetry & color-fusion puzzle game. Instead of moving pieces one tile at a time, you **fold the luminous 6×6 crystal sheet along any grid crease like glowing origami**—reflecting primary light orbs onto their mirror positions to fuse harmonic colors, trigger 4-way resonance lasers, and detonate rainbow Prism Novas that shatter etched Crystal Seals.
